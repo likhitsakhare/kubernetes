@@ -1,0 +1,33 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: cm-pod
+  labels:
+    app: config-map-test
+spec:
+  containers:
+    - name: cont1
+      image: nginx
+      ports:
+        - containerPort: 80
+      env:
+        - name: DB_PASSWORD
+          valueFrom:
+            configMapKeyRef:
+              name: my-cm
+              key: MYSQL_ROOT_PASSWORD
+        - name: DB_USER_NAME
+          valueFrom:
+            configMapKeyRef:
+              name: my-cm
+              key: USER_NAME
+        - name: DB_AGE
+          valueFrom:
+            configMapKeyRef:
+              name: my-cm
+              key: AGE
+        - name: DB_CITY
+          valueFrom:
+            configMapKeyRef:
+              name: my-cm
+              key: CITY

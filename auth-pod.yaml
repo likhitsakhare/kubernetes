@@ -1,0 +1,28 @@
+apiVersion: v1
+kind: Pod 
+metadata:
+  name: auth-pod
+  label:
+    app: auth-app
+spec:
+  containers:
+    - image: httpd
+      name:  auth-cont
+      ports: 
+        containerPort: 80
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: auth-svc
+spec:
+  ports:
+    - targetPort: 80
+      port: 80
+      protocol: TCP
+      name: cont-port
+  selector:
+    app: auth-app
+  type: NodePort

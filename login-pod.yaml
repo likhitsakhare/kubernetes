@@ -1,0 +1,28 @@
+apiVersion: v1
+kind: Pod 
+metadata:
+  name: login-pod
+  label:
+    app: login-app
+spec:
+  containers:
+    - image: nginx
+      name:  login-cont
+      ports: 
+        containerPort: 80
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: login-svc
+spec:
+  ports:
+    - targetPort: 80
+      port: 80
+      protocol: TCP
+      name: cont-port
+  selector:
+    app: login-app
+  type: NodePort

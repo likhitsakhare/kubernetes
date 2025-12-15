@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata: 
+  name: my-cm
+data:
+  MYSQL_ROOT_PASSWORD: "redhat"
+  USER_NAME: "likhit"
+  AGE: "24"
+  CITY: "Nagpur"
